@@ -9,16 +9,19 @@ Simulate real user testing by having 2–4 personas explore a site or app with r
 
 ## Invocation
 
-```
-/synthetic-user-feedback [URL or app context] [optional: usability | purchase | inquiry-conversion] [optional: task: "accomplish X"]
-```
+Just describe what you want in plain language — no special syntax required. Include a URL and any context about what to test or accomplish.
 
 **Examples:**
-- `/synthetic-user-feedback https://example.com purchase`
-- `/synthetic-user-feedback the signup flow usability`
-- `/synthetic-user-feedback https://competitor.com/pricing`
-- `/synthetic-user-feedback https://app.example.com task: "send a message to a contact"`
-- `/synthetic-user-feedback https://app.example.com task: "find and upgrade the subscription plan"`
+- `/synthetic-user-feedback https://example.com — does this convert?`
+- `/synthetic-user-feedback check the signup flow for friction`
+- `/synthetic-user-feedback https://app.example.com — have them try to send a message to a contact`
+- `/synthetic-user-feedback https://app.example.com — have them find and upgrade their plan, start on the dashboard`
+- `/synthetic-user-feedback https://competitor.com/pricing — how does this land vs ours?`
+
+**Inferring intent:** Parse the invocation for:
+- A URL or app context (where to start)
+- A specific task to complete (e.g., "send a message", "find the export button") → **task completion mode**
+- A general vibe check with no specific task → ask: "Usability feedback or purchase/message resonance?"
 
 ## Step 1: Persona Setup
 
@@ -51,7 +54,7 @@ If neither is available, stop and ask the user to enable one.
 
 ## Step 3: Clarify Scope (if needed)
 
-- If a `task:` was specified, personas are in **task completion mode** — each persona tries to accomplish that specific action and narrates friction, confusion, and dead-ends along the way. Skip the feedback type question.
+- If a specific task was inferred from the invocation, personas are in **task completion mode** — each persona tries to accomplish that action and narrates friction, confusion, and dead-ends along the way. Skip the feedback type question.
 - If no task and no feedback type specified, ask: "Usability feedback or purchase/message resonance?"
 - Confirm the starting URL or app context
 
