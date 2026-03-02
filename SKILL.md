@@ -10,13 +10,15 @@ Simulate real user testing by having 2–4 personas explore a site or app with r
 ## Invocation
 
 ```
-/synthetic-user-feedback [URL or app context] [optional: usability | purchase | inquiry-conversion]
+/synthetic-user-feedback [URL or app context] [optional: usability | purchase | inquiry-conversion] [optional: task: "accomplish X"]
 ```
 
 **Examples:**
 - `/synthetic-user-feedback https://example.com purchase`
 - `/synthetic-user-feedback the signup flow usability`
 - `/synthetic-user-feedback https://competitor.com/pricing`
+- `/synthetic-user-feedback https://app.example.com task: "send a message to a contact"`
+- `/synthetic-user-feedback https://app.example.com task: "find and upgrade the subscription plan"`
 
 ## Step 1: Persona Setup
 
@@ -40,8 +42,8 @@ Simulate real user testing by having 2–4 personas explore a site or app with r
 
 Browser access is required. Check in this order:
 
-1. **Playwright MCP** — available in settings
-2. **Chrome Extension** — start session with `claude --chrome`
+1. **Chrome Extension** — preferred; active if session was started with `claude --chrome`
+2. **Playwright MCP** — fallback if Chrome extension is not available
 
 If neither is available, stop and ask the user to enable one.
 
@@ -49,7 +51,8 @@ If neither is available, stop and ask the user to enable one.
 
 ## Step 3: Clarify Scope (if needed)
 
-- If feedback type not specified, ask: "Usability feedback or purchase/message resonance?"
+- If a `task:` was specified, personas are in **task completion mode** — each persona tries to accomplish that specific action and narrates friction, confusion, and dead-ends along the way. Skip the feedback type question.
+- If no task and no feedback type specified, ask: "Usability feedback or purchase/message resonance?"
 - Confirm the starting URL or app context
 
 ## Step 4: Exploration Phase
@@ -94,7 +97,7 @@ After all personas explore, output:
 
 ### [Persona Name]
 
-**Verdict:** [Would buy / Would not buy / Needs more info]
+**Verdict:** [Would buy / Would not buy / Needs more info] or [Completed task / Failed task / Gave up at X step]
 **First Impression:** X/10
 
 **Pain Points:**
