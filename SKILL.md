@@ -143,6 +143,16 @@ After all personas explore, output:
 
 **Inquiry Conversion** (mobile-first, ad landing pages) — ad-to-page expectation match, form friction, trust signals, what's missing before they'd submit
 
+## Step 6: Save Results
+
+After outputting the report, save it to a file:
+
+1. **Where:** Check if a `docs/` folder exists at the project root — if so, save there. Otherwise create `user-research/` and save there.
+2. **Filename:** `YYYY-MM-DD-[2-3 word description].md` — derive the description from the task or URL, keep it short and human-readable.
+   - Good: `2026-03-02-send-message.md`, `2026-03-02-pricing-page.md`, `2026-03-02-signup-flow.md`
+   - Bad: `2026-03-02-https-app-example-com-task-send-a-message-to-a-contact.md`
+3. Save the full report as-is, then tell the user: `Saved to [path]`
+
 ## Adding Your Own Personas
 
 See `references/personas-template.md` for the format. Good personas include:
